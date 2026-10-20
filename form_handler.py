@@ -416,6 +416,10 @@ class FormHandler:
                 )
                 if already_submitted.first.is_visible():
                     logger.info("SUCCESS: Form has already been submitted!")
+                    try:
+                        context.storage_state(path=str(self.auth_file))
+                    except Exception:
+                        pass
                     return True
 
                 max_pages = 10
@@ -475,6 +479,10 @@ class FormHandler:
                         self._take_screenshot(page, "success_confirmation")
 
                         logger.info("SUCCESS: Google Form submitted successfully!")
+                        try:
+                            context.storage_state(path=str(self.auth_file))
+                        except Exception:
+                            pass
                         return True
 
                     # Otherwise, if Next button is present, click Next!

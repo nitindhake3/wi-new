@@ -1,4 +1,4 @@
-# Register Windows Scheduled Task for Daily Kalvium WI Google Form Bot
+# Register Windows Scheduled Task for Daily Kalvium WI Google Form Bot (Monday to Friday)
 $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
@@ -11,8 +11,8 @@ if (-not (Test-Path $pythonwExe)) {
 }
 
 $taskName = "DailyKalviumWIFormBot"
-$action = New-ScheduledTaskAction -Execute $pythonwExe -Argument "main.py --run-now" -WorkingDirectory $scriptDir
-$trigger = New-ScheduledTaskTrigger -Daily -At "11:00 AM"
+$action = New-ScheduledTaskAction -Execute $pythonwExe -Argument "main.py --run-now --weekday-only" -WorkingDirectory $scriptDir
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At "11:00 AM"
 
 $settings = New-ScheduledTaskSettingsSet `
     -StartWhenAvailable `
@@ -31,13 +31,13 @@ try {
         -Action $action `
         -Trigger $trigger `
         -Settings $settings `
-        -Description "Automatically fills the daily Kalvium WI Google Form at 11:00 AM IST."
+        -Description "Automatically fills the daily Kalvium WI Google Form Monday to Friday at 11:00 AM IST."
         
     Write-Host "`n[SUCCESS] Windows Scheduled Task '$taskName' has been registered successfully!" -ForegroundColor Green
-    Write-Host "Schedule: Every day at 11:00 AM IST" -ForegroundColor Cyan
+    Write-Host "Schedule: Monday to Friday at 11:00 AM IST" -ForegroundColor Cyan
     Write-Host "Runner: $pythonwExe (silent background mode)" -ForegroundColor Cyan
     Write-Host "Working Directory: $scriptDir" -ForegroundColor Cyan
-    Write-Host "Missed Run Catch-up: Enabled (if laptop was asleep/off at 11:00 AM, it runs when turned on)`n" -ForegroundColor Yellow
+    Write-Host "Missed Run Catch-up: Enabled (if laptop was asleep/off at 11:00 AM on weekdays, it runs when turned on)`n" -ForegroundColor Yellow
 } catch {
     Write-Host "`n[ERROR] Failed to register scheduled task: $_" -ForegroundColor Red
     exit 1

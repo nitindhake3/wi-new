@@ -1,6 +1,7 @@
 {
   "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSc8RRUAG8n8nPB9dm21m_MxwHQ-JuDnEj7GnvwEkWXykkKFuQ/viewform",
   "submit_time": "11:00",
+  "days_of_week": "mon-fri",
   "timezone": "Asia/Kolkata",
   "answers": {
     "Email": "Record nitin.dhake.s73@kalvium.community as the email to be included with my response",

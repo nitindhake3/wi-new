@@ -2,8 +2,8 @@ name: Daily Google Form Auto-Fill Bot
 
 on:
   schedule:
-    # 05:30 UTC = 11:00 AM IST (Asia/Kolkata), Everyday
-    - cron: '30 5 * * *'
+    # 05:30 UTC = 11:00 AM IST (Asia/Kolkata), Monday to Friday
+    - cron: '30 5 * * 1-5'
   workflow_dispatch:
 
 jobs:
@@ -47,9 +47,7 @@ jobs:
           GOOGLE_EMAIL: ${{ secrets.GOOGLE_EMAIL || 'nitin.dhake.s73@kalvium.community' }}
           AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
         run: |
-          python main.py --run-now
-
-
+          python main.py --run-now --weekday-only
 
       - name: Upload Screenshots on Failure
         if: failure()
